@@ -93,3 +93,70 @@ db.mensajes.insertMany([
 
 
 print("Documentos adicionales insertados correctamente")
+
+//Agregar relacion embebida
+
+db.publicaciones.insertOne({
+
+_id: 10,
+usuario_id: 3,
+contenido: "Hola mundo",
+likes: 55,
+fecha: ISODate("2024-03-15"),
+
+comentarios: [
+
+{
+usuario_id: 4,
+texto: "Que buena publicacion",
+fecha: ISODate("2024-03-16")
+},
+
+{
+usuario_id: 5,
+texto: "Gracias",
+fecha: ISODate("2024-03-17")
+},
+
+{
+usuario_id: 6,
+texto: "Buen contenido",
+fecha: ISODate("2024-03-18")
+}
+
+]
+
+})
+
+db.publicaciones.aggregate([
+
+{
+$unwind: "$comentarios"
+},
+
+{
+$match: {
+likes: { $gt: 20 }
+}
+},
+
+{
+$project: {
+contenido: 1,
+likes: 1,
+"comentarios.texto": 1,
+_id: 0
+}
+},
+
+{
+$sort: {
+likes: -1
+}
+},
+
+{
+$limit: 5
+}
+
+])
