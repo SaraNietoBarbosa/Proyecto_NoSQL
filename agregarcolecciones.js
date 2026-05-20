@@ -160,3 +160,23 @@ $limit: 5
 }
 
 ])
+
+// Indices
+
+
+//indice en correo de usuarios
+db.usuarios.createIndex({
+correo: 1
+})
+
+//indice en usuario_id de publicaciones
+db.publicaciones.createIndex({
+usuario_id: 1
+})
+
+//indice en likes de publicaciones
+db.publicaciones.createIndex({
+likes: -1
+})  
+
+//nos
